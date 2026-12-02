@@ -112,7 +112,7 @@ th{background:#241d17;color:#b3a699;font-weight:normal}
 </style></head><body>
 <div id="lg"><div class="bx"><div style="font-size:34px">📦</div><h2 style="color:#f0a24a;margin:6px 0 12px">جرد SASCOFFE</h2><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="الرقم السري" maxlength="12"><button class="btn" id="lgb" style="width:100%;padding:13px;font-size:16px">دخول</button><div id="lge"></div></div></div>
 <header>
-  <h1><img src="logo.png" alt="SASCOFFE" style="height:26px;vertical-align:middle;margin-left:6px"> جرد</h1>
+  <h1><img src="icon.svg" alt="SASCOFFE" style="height:26px;vertical-align:middle;margin-left:6px"> جرد</h1>
   <div class="st" id="hst"></div>
 </header>
 <nav id="nav"></nav>
@@ -165,7 +165,9 @@ function load(){
       return call("posStockSave",[SEED]).then(function(){ return call("posStockList") });
     }
     return r;
-  }).then(function(r){ STK=r; renderHead(); if(TAB=="items") renderItems(); if(TAB=="count") renderCount(); if(TAB=="rep") renderRep(); })
+  }).then(function(r){
+    if(r&&r.items){ r.items.forEach(function(x){ x.low = Number(x.min)>0 && Number(x.qty)<=Number(x.min) }); r.low = r.items.filter(function(x){return x.low}).length }
+    STK=r; renderHead(); if(TAB=="items") renderItems(); if(TAB=="count") renderCount(); if(TAB=="rep") renderRep(); })
    .catch(function(e){ toast("تعذر التحميل: "+e.message) });
 }
 function renderHead(){
