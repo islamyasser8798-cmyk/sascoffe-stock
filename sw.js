@@ -1,6 +1,6 @@
 /* SASCOFFE stock — network first so updates always reach the phone */
 var CACHE = "sascoffe-stock-v1";
-var SHELL = ["./", "manifest.json", "icon-192.png", "logo.png"];
+var SHELL = ["./", "manifest.json", "icon.svg"];
 self.addEventListener("install", function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL).catch(function () {}) }));
